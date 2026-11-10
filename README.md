@@ -459,7 +459,7 @@ If you use LeXT-Net in your research, please cite the manuscript and the corresp
 
 GitHub also exposes citation metadata through [`CITATION.cff`](CITATION.cff).
 
-**After the Scientific Reports article is formally published, replace the manuscript entry above with the final journal citation and article DOI. The Zenodo DOI must remain associated with the software/model release, not be used as the journal-article DOI.**
+**The final Scientific Reports citation and article DOI will be added here once the article is formally published. The Zenodo DOI identifies the LeXT-Net software and pretrained-model release and is distinct from the journal-article DOI.**
 
 ---
 
