@@ -1,0 +1,29 @@
+Missing keys: [] Unexpected keys: [] Shape mismatches: []
+Excluded pretraining-only tensor keys: 759
+Loaded parameter count: 67861945 Trainable: 67861945 Frozen: 0
+STRUCTURE CHECK ONLY: checkpoint is not certified Part17; no training or saving
+{
+  "smoke_only": true,
+  "ecg_id": 4081,
+  "device": "cpu",
+  "leakage_max_abs_change": 0.0,
+  "losses": {
+    "total": 3.0072765350341797,
+    "amp": 0.770403265953064,
+    "weighted_amp": 0.03852016478776932,
+    "time": 0.3073563575744629,
+    "peak": 0.6417450904846191,
+    "freq": 0.007442748174071312,
+    "diff": 0.023159198462963104,
+    "mse": 0.36318716406822205,
+    "phys": 0.0,
+    "weighted_time": 0.6147127151489258,
+    "weighted_peak": 0.9626176357269287,
+    "weighted_freq": 0.18606869876384735,
+    "weighted_diff": 0.11579599231481552,
+    "weighted_mse": 1.0895614624023438,
+    "weighted_phys": 0.0
+  },
+  "encoder_decoder_gradients_finite_nonzero": true,
+  "amplitude_gradient_nonzero": true
+}

@@ -1,0 +1,5 @@
+{
+  "synthetic_export_smoke": true,
+  "bootstrap_replicates_for_test_only": 50,
+  "experimental_evaluation_run": false
+}

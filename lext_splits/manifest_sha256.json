@@ -1,0 +1,27 @@
+{
+  "files": {
+    "excluded_records.csv": "766af14844df6c16bcba80ef6fdc7ab01e568a0c4f028933bd5ac64cc1884808",
+    "fold1/inner_train.csv": "0ff3f1c0ea094b140ecc969b1b783b44e98a7a407f0baeb34a64fa2c564cdfbf",
+    "fold1/test.csv": "8de22c77a29ed7f3cb1774c46d273f31c2438ec2d762bc7e85b50f6c75067e6a",
+    "fold1/train.csv": "0668dfd292cc8d7b22d60f89cfd84e4957b346f131f8a23822d9c548ab0ffcf7",
+    "fold1/val.csv": "442b551b8f435cf691dacff45ab553f780460f08479eb6b85c373756cdec47cd",
+    "fold2/inner_train.csv": "94d8e2dc57a5b8ccdd68300a2db387945d5d2f7329a0aa45914f856e3bbc55d8",
+    "fold2/test.csv": "749191159e85dcdf55ee2febb83c95d7b96c74dbd9799763bbc371f1fed069ce",
+    "fold2/train.csv": "933baa94303f5aa5b8ad21ca8e513307bfcb1f5d7d16b55c8e3b18086ce4464a",
+    "fold2/val.csv": "24d07eb8c21ca194a8255161d8f86a7ac0b9acab63d38714baba7812d1b05360",
+    "fold3/inner_train.csv": "a44daca2323b1cc7f3b8c3f88a045a7a8293a51ad39f27ed89726b5e45b35343",
+    "fold3/test.csv": "9ec16fc292330de5c826ba9c495893249cd777dcc612efab81bb10bb8965027e",
+    "fold3/train.csv": "9cae13fea0333427da6ee63f6abd0d44a6bb0a59b3a00dbb2be51130ad7b17c7",
+    "fold3/val.csv": "f76335b60fdd7842c7eee3b09cdd916f06506c47ee92f8f89f65c4d3c14376b8",
+    "fold4/inner_train.csv": "b417cbf68f3e95699b007df210b90ab0c46e176dd35df340e4566fbbc28680dc",
+    "fold4/test.csv": "b7ecc4a8a92569f4444162f87164d21646424c41cd4e4e6c6e70e077fc2514d2",
+    "fold4/train.csv": "6a9b35d44b8c5a8a2e7c7385f2e4c09d3fd472296e3eab8d47e1d5491e4ff59a",
+    "fold4/val.csv": "67ed86894c776db6a25b0c7e0ad8ab27b78418a4eb7a9dce12e0ea69040e603e",
+    "fold5/inner_train.csv": "2dba0916a538c6d5c22f1f2b702d1144407da81fc123861a7ee965d40920bad1",
+    "fold5/test.csv": "f4b727f2382bc42cd6f68aed1842ef8e51ee9942bfc3ac9c0fc7d779a30ec3e4",
+    "fold5/train.csv": "2c9516c4209ca548a13a44eb80ae1c11be88d52de6110db690ccb20d21382892",
+    "fold5/val.csv": "0967543e5c19035320515392961a036d308bc66539ce928504510008dbc7e0a1",
+    "loader_warnings.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "split_summary.json": "bcd43e2f52d0c363ee04d2261ba08b46d7a8ab7278693fdd89a1a66c982e3a8b"
+  }
+}

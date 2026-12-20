@@ -1,0 +1,21 @@
+test_actual_all_five_manifests (test_lext_comparison.ProtocolTests.test_actual_all_five_manifests) ... ok
+test_alignment_padding_antialias (test_lext_comparison.ProtocolTests.test_alignment_padding_antialias) ... ok
+test_amp_gradient_and_padding (test_lext_comparison.ProtocolTests.test_amp_gradient_and_padding) ... /home/robinson/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-ewrkfr5e because there was an issue with the default path (/home/robinson/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+ok
+test_cache_key_contains_protocol (test_lext_comparison.ProtocolTests.test_cache_key_contains_protocol) ... ok
+test_input_independence_preprocessing (test_lext_comparison.ProtocolTests.test_input_independence_preprocessing) ... ok
+test_metrics_independent_standardization (test_lext_comparison.ProtocolTests.test_metrics_independent_standardization) ... ok
+test_original_fold_equivalence_and_remainder (test_lext_comparison.ProtocolTests.test_original_fold_equivalence_and_remainder) ... ok
+test_paired_bootstrap_identity (test_lext_comparison.ProtocolTests.test_paired_bootstrap_identity) ... ok
+test_strict_student_prefix_and_wrong_part (test_lext_comparison.ProtocolTests.test_strict_student_prefix_and_wrong_part) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.095s
+
+OK
+Missing keys: [] Unexpected keys: [] Shape mismatches: []
+Excluded pretraining-only tensor keys: 0
+Loaded parameter count: 17 Trainable: 17 Frozen: 0
+Missing keys: ['encoder.weight'] Unexpected keys: [] Shape mismatches: []
+Excluded pretraining-only tensor keys: 0

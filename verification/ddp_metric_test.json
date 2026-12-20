@@ -1,0 +1,12 @@
+{
+  "backend": "gloo",
+  "device": "cpu",
+  "world_size": 2,
+  "actual_two_process_test_passed": true,
+  "unequal_local_sample_counts": [
+    1,
+    2
+  ],
+  "expected_global_mean": 1.6666666666666667,
+  "gpu_ddp_tested": false
+}

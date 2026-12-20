@@ -1,0 +1,117 @@
+{
+  "dataset_version": "PTB-XL-1.0.3",
+  "valid_records": 21799,
+  "patients": 18869,
+  "excluded_records": 0,
+  "protocol": "original load_ptbxl + sequential_patient_folds, n_folds=5",
+  "validation": "ceil(10% train patients), numpy default_rng(2026), selected without replacement",
+  "author_checkpoint_manifest_verified": false,
+  "metadata_sha256": "7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b",
+  "source_sha256": {
+    "src/datasets.py": "9b8839820cc7359f4c9b18eebb424f82c6c49660f78d24376a793754108e991d",
+    "src/crossval.py": "da22be20be62942307ac08841dc46ef7f6860c19cb3c93d8861e51b60c743561",
+    "scripts/train_ptbxl.py": "21e7187b9499d76ffe7c9301d1bbc80df7ca1237a53a803ac5cf56621c89976a"
+  },
+  "splits": {
+    "fold1/train.csv": {
+      "ecgs": 17646,
+      "patients": 15096,
+      "expected_windows": 35292
+    },
+    "fold1/test.csv": {
+      "ecgs": 4153,
+      "patients": 3773,
+      "expected_windows": 8306
+    },
+    "fold1/inner_train.csv": {
+      "ecgs": 15876,
+      "patients": 13586,
+      "expected_windows": 31752
+    },
+    "fold1/val.csv": {
+      "ecgs": 1770,
+      "patients": 1510,
+      "expected_windows": 3540
+    },
+    "fold2/train.csv": {
+      "ecgs": 17434,
+      "patients": 15096,
+      "expected_windows": 34868
+    },
+    "fold2/test.csv": {
+      "ecgs": 4365,
+      "patients": 3773,
+      "expected_windows": 8730
+    },
+    "fold2/inner_train.csv": {
+      "ecgs": 15680,
+      "patients": 13586,
+      "expected_windows": 31360
+    },
+    "fold2/val.csv": {
+      "ecgs": 1754,
+      "patients": 1510,
+      "expected_windows": 3508
+    },
+    "fold3/train.csv": {
+      "ecgs": 17479,
+      "patients": 15096,
+      "expected_windows": 34958
+    },
+    "fold3/test.csv": {
+      "ecgs": 4320,
+      "patients": 3773,
+      "expected_windows": 8640
+    },
+    "fold3/inner_train.csv": {
+      "ecgs": 15726,
+      "patients": 13586,
+      "expected_windows": 31452
+    },
+    "fold3/val.csv": {
+      "ecgs": 1753,
+      "patients": 1510,
+      "expected_windows": 3506
+    },
+    "fold4/train.csv": {
+      "ecgs": 17404,
+      "patients": 15096,
+      "expected_windows": 34808
+    },
+    "fold4/test.csv": {
+      "ecgs": 4395,
+      "patients": 3773,
+      "expected_windows": 8790
+    },
+    "fold4/inner_train.csv": {
+      "ecgs": 15662,
+      "patients": 13586,
+      "expected_windows": 31324
+    },
+    "fold4/val.csv": {
+      "ecgs": 1742,
+      "patients": 1510,
+      "expected_windows": 3484
+    },
+    "fold5/train.csv": {
+      "ecgs": 17233,
+      "patients": 15092,
+      "expected_windows": 34466
+    },
+    "fold5/test.csv": {
+      "ecgs": 4566,
+      "patients": 3777,
+      "expected_windows": 9132
+    },
+    "fold5/inner_train.csv": {
+      "ecgs": 15503,
+      "patients": 13582,
+      "expected_windows": 31006
+    },
+    "fold5/val.csv": {
+      "ecgs": 1730,
+      "patients": 1510,
+      "expected_windows": 3460
+    }
+  }
+}

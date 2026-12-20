@@ -39,3 +39,8 @@ Desktop.ini
 # Curated/reviewed tiny sample files may be committed deliberately.
 !sample_data/
 !sample_data/**
+
+# Reproducible comparison manifests and verification logs (no waveform data).
+!lext_splits/**/*.csv
+!lext_splits/excluded_records.csv
+!verification/*.log
