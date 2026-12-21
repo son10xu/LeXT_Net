@@ -16,102 +16,102 @@
     "fold1/train.csv": {
       "ecgs": 17646,
       "patients": 15096,
-      "expected_windows": 35292
+      "expected_windows": 17646
     },
     "fold1/test.csv": {
       "ecgs": 4153,
       "patients": 3773,
-      "expected_windows": 8306
+      "expected_windows": 4153
     },
     "fold1/inner_train.csv": {
       "ecgs": 15876,
       "patients": 13586,
-      "expected_windows": 31752
+      "expected_windows": 15876
     },
     "fold1/val.csv": {
       "ecgs": 1770,
       "patients": 1510,
-      "expected_windows": 3540
+      "expected_windows": 1770
     },
     "fold2/train.csv": {
       "ecgs": 17434,
       "patients": 15096,
-      "expected_windows": 34868
+      "expected_windows": 17434
     },
     "fold2/test.csv": {
       "ecgs": 4365,
       "patients": 3773,
-      "expected_windows": 8730
+      "expected_windows": 4365
     },
     "fold2/inner_train.csv": {
       "ecgs": 15680,
       "patients": 13586,
-      "expected_windows": 31360
+      "expected_windows": 15680
     },
     "fold2/val.csv": {
       "ecgs": 1754,
       "patients": 1510,
-      "expected_windows": 3508
+      "expected_windows": 1754
     },
     "fold3/train.csv": {
       "ecgs": 17479,
       "patients": 15096,
-      "expected_windows": 34958
+      "expected_windows": 17479
     },
     "fold3/test.csv": {
       "ecgs": 4320,
       "patients": 3773,
-      "expected_windows": 8640
+      "expected_windows": 4320
     },
     "fold3/inner_train.csv": {
       "ecgs": 15726,
       "patients": 13586,
-      "expected_windows": 31452
+      "expected_windows": 15726
     },
     "fold3/val.csv": {
       "ecgs": 1753,
       "patients": 1510,
-      "expected_windows": 3506
+      "expected_windows": 1753
     },
     "fold4/train.csv": {
       "ecgs": 17404,
       "patients": 15096,
-      "expected_windows": 34808
+      "expected_windows": 17404
     },
     "fold4/test.csv": {
       "ecgs": 4395,
       "patients": 3773,
-      "expected_windows": 8790
+      "expected_windows": 4395
     },
     "fold4/inner_train.csv": {
       "ecgs": 15662,
       "patients": 13586,
-      "expected_windows": 31324
+      "expected_windows": 15662
     },
     "fold4/val.csv": {
       "ecgs": 1742,
       "patients": 1510,
-      "expected_windows": 3484
+      "expected_windows": 1742
     },
     "fold5/train.csv": {
       "ecgs": 17233,
       "patients": 15092,
-      "expected_windows": 34466
+      "expected_windows": 17233
     },
     "fold5/test.csv": {
       "ecgs": 4566,
       "patients": 3777,
-      "expected_windows": 9132
+      "expected_windows": 4566
     },
     "fold5/inner_train.csv": {
       "ecgs": 15503,
       "patients": 13582,
-      "expected_windows": 31006
+      "expected_windows": 15503
     },
     "fold5/val.csv": {
       "ecgs": 1730,
       "patients": 1510,
-      "expected_windows": 3460
+      "expected_windows": 1730
     }
   }
 }

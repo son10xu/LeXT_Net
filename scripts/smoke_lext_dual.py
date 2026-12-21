@@ -37,7 +37,7 @@ def main():
     r=frames[f'fold{cfg.fold}/inner_train.csv'].iloc[0]
     sig,head=wfdb.rdsamp(str(Path(cfg.data_root)/r.filename_hr))
     w=native_windows(_reorder_and_convert_to_mv(sig,head['sig_name'],head.get('units')),head['fs'])
-    x=np.pad(w[:1],((0,0),(0,0),(0,2096)))
+    x=np.pad(w[:1],((0,0),(0,0),(0,96)))
     m=m.to(device).eval()
     def infer(x):return m.reconstruct(torch.from_numpy(x).to(device))[0].cpu().numpy()
     change=assert_invariant(infer,x,lead_axis=1)
@@ -47,8 +47,8 @@ def main():
     criterion=make_loss(cfg).to(device)
     losses=criterion(output)
     amp_grad=torch.autograd.grad(losses['weighted_amp'],output['waveform_pred'],retain_graph=True)[0]
-    assert amp_grad[:,:2000].abs().sum()>0 and torch.isfinite(amp_grad).all()
-    assert amp_grad[:,2000:].abs().sum()==0
+    assert amp_grad[:,:4000].abs().sum()>0 and torch.isfinite(amp_grad).all()
+    assert amp_grad[:,4000:].abs().sum()==0
     losses['total'].backward()
     for module in (m.encoder,m.decoder):
         grads=[p.grad for p in module.parameters() if p.grad is not None]

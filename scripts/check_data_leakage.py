@@ -30,7 +30,7 @@ def main():
         if any(k.removeprefix('module.').startswith('student.') for k in ck['model']):load_student(model,ck)
         else:model.load_state_dict(ck['model'],strict=True)
         model=model.to(device).eval()
-        x=rng.normal(size=(1,12,4096)).astype('float32');x[:,:,2000:]=0
+        x=rng.normal(size=(1,12,4096)).astype('float32');x[:,:,4000:]=0
         def infer(x):return model.reconstruct(torch.from_numpy(x).to(device))[0].cpu().numpy()
         report['dual_max_abs_change']=assert_invariant(infer,x,lead_axis=1)
     print(json.dumps(report,indent=2))

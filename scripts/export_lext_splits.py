@@ -45,7 +45,7 @@ def main():
         'author_checkpoint_manifest_verified':False,
         'metadata_sha256':sha256(a.records100.parent/'ptbxl_database.csv'),
         'source_sha256':{s:sha256(Path(__file__).resolve().parents[1]/s) for s in ['src/datasets.py','src/crossval.py','scripts/train_ptbxl.py']},
-        'splits':{rel:{'ecgs':len(f),'patients':int(f.patient_id.nunique()),'expected_windows':2*len(f)} for rel,f in frames.items()}}
+        'splits':{rel:{'ecgs':len(f),'patients':int(f.patient_id.nunique()),'expected_windows':len(f)} for rel,f in frames.items()}}
     (a.output/'split_summary.json').write_text(json.dumps(summary,indent=2))
     hashes = {str(f.relative_to(a.output)):sha256(f) for f in sorted(a.output.rglob('*')) if f.is_file()}
     (a.output/'manifest_sha256.json').write_text(json.dumps({'files':hashes},indent=2))

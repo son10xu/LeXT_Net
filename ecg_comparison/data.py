@@ -12,9 +12,9 @@ from .splits import load_manifest, sha256
 
 
 def native_windows(raw, fs=500):
-    """Retain notebook order: filter full 10s at 500Hz, cut 5s, resample 400Hz.
+    """Filter and resample one continuous 10s ECG.
 
-    The zero-phase filter sees 10s; the neural model sees 5s plus padding.
+    Return one window shaped [1,12,4000] before right padding.
     No z-score or target-dependent affine transformation occurs here.
     """
     raw = np.asarray(raw,dtype=np.float64)
@@ -22,14 +22,14 @@ def native_windows(raw, fs=500):
         raise ValueError(f'Expected finite 12x5000 at 500Hz, got {raw.shape} @ {fs}')
     sos = butter(3,[.5,40],btype='bandpass',fs=500,output='sos')
     x = sosfiltfilt(sos,raw,axis=-1)
-    return np.stack([resample_poly(x[:,i*2500:(i+1)*2500],4,5,axis=-1) for i in range(2)]).astype(np.float32)
+    return resample_poly(x,4,5,axis=-1)[None].astype(np.float32)
 
 
 def cache_spec(cfg, split):
-    return {'dataset_version':cfg.dataset_version, 'protocol':'lext-v1', 'fold':cfg.fold,
+    return {'dataset_version':cfg.dataset_version, 'protocol':'lext-10s-v2', 'fold':cfg.fold,
             'split':split,'manifest_hash':cfg.manifest_hash,'sampling_rate':400,
             'filter':{'kind':'butter-sosfiltfilt','order':3,'low':.5,'high':40,'fs':500,'scope':'10s'},
-            'window_length':2000,'window_seconds':5,'signal_length':4096,'dtype':'float32'}
+            'window_length':4000,'window_seconds':10,'signal_length':4096,'dtype':'float32'}
 
 
 class ManifestDataset(Dataset):
@@ -56,23 +56,23 @@ class ManifestDataset(Dataset):
         saved = json.loads(marker.read_text())
         if saved != self.spec: raise ValueError('Cache provenance mismatch')
         self.x = np.load(dest,mmap_mode='r')
-        if self.x.shape != (2*len(self.records),12,2000): raise ValueError('Incomplete cache')
+        if self.x.shape != (len(self.records),12,4000): raise ValueError('Incomplete cache')
         print(f'[{split}] ECG={len(self.records)} patients={self.records.patient_id.nunique()} windows={len(self)}',flush=True)
 
     def _build(self,dest,marker):
         import wfdb
         from dataset.ptbxl_finetune import _reorder_and_convert_to_mv
-        n = len(self.records)*2
-        if shutil.disk_usage(self.folder).free < n*12*2000*4+512*1024**2:
+        n = len(self.records)
+        if shutil.disk_usage(self.folder).free < n*12*4000*4+512*1024**2:
             raise OSError('Insufficient disk for cache plus reserve')
         temp = dest.with_suffix('.partial.npy')
-        buf = np.lib.format.open_memmap(temp,mode='w+',dtype='float32',shape=(n,12,2000))
+        buf = np.lib.format.open_memmap(temp,mode='w+',dtype='float32',shape=(n,12,4000))
         errors = []
         for i,r in enumerate(self.records.itertuples()):
             try:
                 sig,fields = wfdb.rdsamp(str(Path(self.cfg.data_root)/r.filename_hr))
                 x = _reorder_and_convert_to_mv(sig,fields['sig_name'],fields.get('units'))
-                buf[2*i:2*i+2] = native_windows(x,fields['fs'])
+                buf[i:i+1] = native_windows(x,fields['fs'])
             except Exception as exc:
                 errors.append({'ecg_id':r.ecg_id,'patient_id':r.patient_id,'reason':str(exc),'split':self.split})
             if (i+1)%1000 == 0: print(f'cache {self.split}: {i+1}/{len(self.records)}',flush=True)
@@ -90,15 +90,15 @@ class ManifestDataset(Dataset):
 
     def __getitem__(self,i):
         x = np.zeros((12,4096),dtype=np.float32)
-        x[:,:2000] = self.x[i]
+        x[:,:4000] = self.x[i]
         return {'ecg':torch.from_numpy(x),'index':i}
 
 
 def join_windows(predictions):
-    """[ECG,2,12,4096 or 2000] -> [ECG,1000,12], anti-aliased on whole 10s."""
+    """[ECG,12,4096 or 4000] -> [ECG,1000,12], anti-aliased on whole 10s."""
     p = np.asarray(predictions)
-    if p.ndim != 4 or p.shape[1:3] != (2,12) or p.shape[-1] < 2000: raise ValueError(p.shape)
-    full = np.concatenate([p[:,0,:,:2000],p[:,1,:,:2000]],axis=-1)
+    if p.ndim != 3 or p.shape[1] != 12 or p.shape[-1] not in (4000,4096): raise ValueError(p.shape)
+    full = p[:,:,:4000]
     return resample_poly(full,1,4,axis=-1).transpose(0,2,1).astype(np.float32)
 
 

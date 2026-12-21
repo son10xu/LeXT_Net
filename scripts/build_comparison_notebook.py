@@ -26,7 +26,7 @@ def main():
     with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
         for key,value in sorted(files.items()):z.writestr(key,value)
     payload=base64.b64encode(buf.getvalue()).decode()
-    refs={name:subprocess.check_output(['git','-C',str(path),'rev-parse','HEAD'],text=True).strip()
+    refs={name:subprocess.check_output(['git','-C',str(path),'rev-parse','origin/main'],text=True).strip()
           for name,path in [('dual',a.dual_root),('lext',ROOT)]}
     codes=[]
     codes.append('''# Cell 1 — Cấu hình; chạy TUNING trước, FINAL_REFIT trong một output mới.
@@ -58,7 +58,7 @@ RETROSPECTIVE = False  # báo riêng target-scaled LeXT nếu cần
 WORK = Path("/kaggle/working")
 DUAL, LEXT = WORK/"ecg_dual", WORK/"lext_net"
 SPLITS = WORK/"lext_splits"
-OUTPUT_ROOT = WORK/("tuning/results" if PHASE=="TUNING" else "results")
+OUTPUT_ROOT = WORK/"dual_10s"/("tuning/results" if PHASE=="TUNING" else "results")
 OUTPUT = OUTPUT_ROOT/f"fold{FOLD}"
 assert TRAIN_MODE in ("pretrained","FROM_SCRATCH") and PHASE in ("TUNING","FINAL_REFIT")
 assert FOLD in range(1,6) and LAMBDA_AMP==0.05
@@ -132,7 +132,7 @@ assert sha256(DATA_ROOT/"ptbxl_database.csv")==summary["metadata_sha256"]
 assert summary["dataset_version"]=="PTB-XL-1.0.3"
 for split in ("train","inner_train","val","test"):
     frame=FRAMES[f"fold{FOLD}/{split}.csv"]
-    print(split, len(frame),"ECGs",frame.patient_id.nunique(),"patients",2*len(frame),"expected windows")
+    print(split, len(frame),"ECGs",frame.patient_id.nunique(),"patients",len(frame),"expected windows")
 assert shutil.disk_usage(WORK).free>10*2**30, "Chừa dung lượng cache + atomic checkpoints"
 print("Manifest",MANIFEST_HASH,"— không chứng minh manifest checkpoint tác giả trùng tuyệt đối")
 ''')
@@ -146,7 +146,7 @@ if CHECKPOINT:
     del probe,probe_model
 elif RESUME_CHECKPOINT:
     probe=torch.load(RESUME_CHECKPOINT,map_location="cpu",weights_only=True,mmap=True)
-    assert probe.get("comparison_version")==1
+    assert probe.get("comparison_version")==1 and probe["config"]["valid_length"]==4000
     assert probe["config"]["phase"]==PHASE and probe["config"]["fold"]==FOLD
     AUDIT=probe["pretrained_provenance"]
     print("Resume epoch",probe["epoch"],"next batch",probe["next_batch"],"global step",probe["global_step"])
@@ -162,7 +162,7 @@ cfg=make_config(dict(split_protocol=SPLIT_PROTOCOL,fold=FOLD,phase=PHASE,train_m
     experiment_name=f"fold{FOLD}",epochs=EPOCHS,batch_size=BATCH_PER_GPU,grad_accum_steps=GRAD_ACCUM,
     freeze_encoder_epochs=FREEZE_EPOCHS,precision=PRECISION,num_workers=2,device="auto",
     learning_rate=DECODER_LR,encoder_lr_scale=ENCODER_LR/DECODER_LR,
-    valid_length=2000,signal_length=4096,observed_leads=["I","II","V2"],derive_limb_leads=True,
+    valid_length=4000,signal_length=4096,observed_leads=["I","II","V2"],derive_limb_leads=True,
     init_checkpoint=str(CHECKPOINT) if CHECKPOINT else None,
     pretrained_sha256=PART17_SHA256,pretrained_provenance=PART17_PROVENANCE,
     resume=bool(RESUME_CHECKPOINT),checkpoint_path=RESUME_CHECKPOINT or None,
@@ -225,7 +225,7 @@ else:
     print("Test chưa chạy. Không dùng test để chọn cấu hình/checkpoint.")
 ''')
     codes.append('''# Cell 12 — Đóng gói metadata/results; không nhân bản checkpoint vào ZIP, không upload.
-archive=WORK/f"ecg_dual_lext_fold{FOLD}_{PHASE.lower()}_reports.zip"
+archive=WORK/f"ecg_dual_lext_fold{FOLD}_10s_{PHASE.lower()}_reports.zip"
 assert shutil.disk_usage(WORK).free>512*2**20
 with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED) as z:
     for file in OUTPUT.rglob("*"):
@@ -240,7 +240,7 @@ print("Lưu Kaggle Output để giữ last.pt trước khi hết phiên; không 
     cells=[{'cell_type':'markdown','metadata':{},'source':[
         '# ECG Dual ↔ LeXT-Net v2 EGV2 — PTB-XL Fold 1\n',
         '12 code cells. Source snapshots được hash-check; không thay đổi encoder/decoder/loss. ',
-        'Primary: morphology, precordial_5, từng ECG/lead. LeXT context 10s; Dual model context 5s ',
+        'Primary: morphology, precordial_5, từng ECG/lead. LeXT context 10s; Dual model context 10s ',
         '(filter zero-phase dùng 10s). Không tuyên bố đầu vào hoàn toàn giống nhau. ',
         'Part17 phải được xác minh; notebook không dùng checkpoint continuation. ',
         'Không có kết quả thực nghiệm được nhúng.']}]

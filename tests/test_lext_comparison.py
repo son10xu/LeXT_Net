@@ -43,18 +43,18 @@ class ProtocolTests(unittest.TestCase):
         criterion=make_loss(cfg)
         out={'waveform_pred':pred,'waveform_target':target}
         losses=criterion(out)
-        expected=(torch.log((target[:,:2000].std(-1,correction=0)+1e-6)/
-                           (pred[:,:2000].std(-1,correction=0)+1e-6))).mean()
+        expected=(torch.log((target[:,:4000].std(-1,correction=0)+1e-6)/
+                           (pred[:,:4000].std(-1,correction=0)+1e-6))).mean()
         torch.testing.assert_close(losses['amp'],expected)
         grad=torch.autograd.grad(losses['total'],pred,retain_graph=True)[0]
         ampgrad=torch.autograd.grad(losses['weighted_amp'],pred,retain_graph=True)[0]
-        self.assertTrue(torch.isfinite(ampgrad).all() and ampgrad[:,:2000].abs().sum()>0)
+        self.assertTrue(torch.isfinite(ampgrad).all() and ampgrad[:,:4000].abs().sum()>0)
         criterion.lambda_amp=0
         basegrad=torch.autograd.grad(criterion(out)['total'],pred)[0]
         torch.testing.assert_close(grad-basegrad,ampgrad,atol=1e-7,rtol=1e-3)
-        self.assertEqual(grad[:,2000:].abs().sum().item(),0)
-        changed=pred.detach().clone();changed[:,2000:]=1e5
-        other=target.clone();other[:,2000:]=-1e5
+        self.assertEqual(grad[:,4000:].abs().sum().item(),0)
+        changed=pred.detach().clone();changed[:,4000:]=1e5
+        other=target.clone();other[:,4000:]=-1e5
         criterion.lambda_amp=.05
         mutated=criterion({'waveform_pred':changed,'waveform_target':other})
         for key in losses:torch.testing.assert_close(losses[key],mutated[key])
@@ -62,16 +62,15 @@ class ProtocolTests(unittest.TestCase):
 
     def test_alignment_padding_antialias(self):
         full=np.sin(2*np.pi*3*np.arange(4000)/400).astype('float32')
-        p=np.zeros((1,2,12,4096),dtype='float32')
-        p[:,0,:,:2000]=full[:2000];p[:,1,:,:2000]=full[2000:];p[:,:,:,2000:]=999
+        p=np.zeros((1,12,4096),dtype='float32')
+        p[:,:,:4000]=full;p[:,:,4000:]=999
         out=join_windows(p)
         from scipy.signal import resample_poly
         expected=resample_poly(full,1,4)
         np.testing.assert_allclose(out[0,:,0],expected)
         self.assertEqual(out.shape,(1,1000,12))
-        reversed_order=join_windows(p[:,::-1])
-        # Use a ramp to detect a swapped window, unlike periodic sine.
-        p[:,0,:,:2000]=1;p[:,1,:,:2000]=2
+        with self.assertRaises(ValueError): join_windows(p[:,:,:2000])
+        p[:,:,:2000]=1;p[:,:,2000:4000]=2
         self.assertLess(join_windows(p)[0,100,0],join_windows(p)[0,800,0])
 
     def test_input_independence_preprocessing(self):
@@ -79,7 +78,12 @@ class ProtocolTests(unittest.TestCase):
         x=rng.normal(size=(1,1000,12)).astype('float32')
         self.assertEqual(assert_invariant(lext_inputs,x),0.)
         raw=rng.normal(size=(12,5000))
-        w=native_windows(raw);raw[[2,3,4,5,6,8,9,10,11]]=1000
+        w=native_windows(raw)
+        self.assertEqual(w.shape,(1,12,4000))
+        from scipy.signal import butter,sosfiltfilt,resample_poly
+        filtered=sosfiltfilt(butter(3,[.5,40],fs=500,btype="bandpass",output="sos"),raw)
+        np.testing.assert_array_equal(w[0],resample_poly(filtered,4,5,axis=-1).astype("float32"))
+        raw[[2,3,4,5,6,8,9,10,11]]=1000
         changed=native_windows(raw)
         np.testing.assert_array_equal(w[:,[0,1,7]],changed[:,[0,1,7]])
 

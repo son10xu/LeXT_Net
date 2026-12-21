@@ -56,15 +56,15 @@ def main():
     raw500=_reorder_and_convert_to_mv(sig,head['sig_name'],head.get('units'))
     def dual_pipeline(raw):
         w=native_windows(raw)
-        padded=np.pad(w,((0,0),(0,0),(0,2096)))
+        padded=np.pad(w,((0,0),(0,0),(0,96)))
         return dual_forward(padded)
     dual_pipeline_leak=assert_invariant(dual_pipeline,raw500,lead_axis=0)
-    dual_stats=benchmark(dual,lambda:dual_forward(np.stack([ds[0]['ecg'].numpy(),ds[1]['ecg'].numpy()])),device,1)
+    dual_stats=benchmark(dual,lambda:dual_forward(ds[0]['ecg'].numpy()[None]),device,1)
     predictions=[];indices=[]
     for batch in DataLoader(ds,batch_size=cfg.batch_size,shuffle=False,num_workers=cfg.num_workers):
-        predictions.append(dual_forward(batch['ecg'].numpy())[:,:,:2000]);indices.extend(batch['index'].tolist())
-    assert indices==list(range(2*len(records)))
-    dual_pred=join_windows(np.concatenate(predictions).reshape(-1,2,12,2000))
+        predictions.append(dual_forward(batch['ecg'].numpy())[:,:,:4000]);indices.extend(batch['index'].tolist())
+    assert indices==list(range(len(records)))
+    dual_pred=join_windows(np.concatenate(predictions))
     del dual
     if device.type=='cuda':torch.cuda.empty_cache()
     lext_path=a.lext_root/'results/weights/ptbxl/EGV2/leXT-netv2'/f'fold{cfg.fold}.pth'

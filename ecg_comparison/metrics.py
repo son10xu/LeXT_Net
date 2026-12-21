@@ -141,6 +141,6 @@ def save_reports(frame,out,n=5000):
         'aggregation':'Mean per-record: mean leads then ECGs; pooled median: ECG x lead pairs; macro: equal leads; patient: mean ECG then equal patients.',
         'ci':f'{n} paired patient cluster draws, seed=2026; equal-patient means and pooled median PCC. Undefined denominators recorded, never zero-filled.',
         'amplitude':'LeXT-Net has no deployable missing-lead mV scale. Retrospective target-scaled results are separate; no mixed-protocol amplitude delta.',
-        'temporal_context':'LeXT-Net: 100Hz/10s, per-observed-lead zscore. Dual: mV, 500Hz order3 0.5-40Hz full-record filter then 2x5s at 400Hz; model context 5s. Inputs are not identical conditions.',
+        'temporal_context':'LeXT-Net: 100Hz/10s, per-observed-lead zscore. Dual: mV, 500Hz order3 0.5-40Hz full-record filter then one continuous 10s window at 400Hz. Inputs are not identical conditions.',
         'author_manifest_verified':False,'rows':json.loads(summary.to_json(orient='records'))}
     (out/'summary.json').write_text(json.dumps(content,indent=2,allow_nan=False))

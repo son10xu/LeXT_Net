@@ -39,8 +39,8 @@ def evaluate(model,dataset,device,batch_size=2,precision='fp16'):
             with torch.autocast(device_type=device.type,dtype=torch.float16 if precision=='fp16' else torch.bfloat16,
                                 enabled=device.type=='cuda' and precision!='fp32'):
                 pred,_=model.reconstruct(x)
-            predictions.append(pred[:,:,:2000].float().cpu().numpy())
-    pred=join_windows(np.concatenate(predictions).reshape(-1,2,12,2000))
+            predictions.append(pred[:,:,:4000].float().cpu().numpy())
+    pred=join_windows(np.concatenate(predictions))
     ref=reference100(dataset.cfg.data_root,dataset.records)
     values=pair_metrics(ref,pred,amplitude=True)
     ix=[6,8,9,10,11]
@@ -80,9 +80,8 @@ def run(cfg):
         barrier()
         train_ds=ManifestDataset(cfg,train_split,build=False)
         val_ds=ManifestDataset(cfg,'val',build=False) if cfg.phase=='TUNING' and rank==0 else None
-        # With two windows per ECG and two ranks no sampler padding is necessary.
-        # Other world sizes are refused if they would duplicate/drop training windows.
-        if len(train_ds)%world: raise ValueError('World size must divide training windows without sampler padding')
+        # One ECG per window. Use a single rank for odd-sized training splits.
+        if len(train_ds)%world: raise ValueError('World size must divide training ECG count. Use NUM_GPUS=1 for odd splits.')
         sampler=DistributedSampler(train_ds,num_replicas=world,rank=rank,shuffle=True,seed=cfg.seed,drop_last=False)
         loader_generator=torch.Generator()
         loader=DataLoader(train_ds,batch_size=cfg.batch_size,sampler=sampler,num_workers=cfg.num_workers,

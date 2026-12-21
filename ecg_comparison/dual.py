@@ -30,7 +30,7 @@ def make_config(data):
         pretrained_provenance: str = ''
         max_session_seconds: float = 39000
         save_every_batches: int = 500
-        valid_length: int = 2000
+        valid_length: int = 4000
         epochs: int = 10
         seed: int = 2026
         batch_size: int = 2
@@ -50,7 +50,7 @@ def make_config(data):
             assert self.phase in ('TUNING','FINAL_REFIT')
             assert (self.monitor_group,self.monitor_metric,self.monitor_mode) == ('precordial_5','pearson','max')
             assert self.train_mode in ('pretrained','FROM_SCRATCH')
-            assert (self.valid_start,self.valid_length,self.sampling_rate,self.signal_length) == (0,2000,400,4096)
+            assert (self.valid_start,self.valid_length,self.sampling_rate,self.signal_length) == (0,4000,400,4096)
             assert tuple(self.observed_leads) == ('I','II','V2') and self.derive_limb_leads
             assert (self.bandpass_low,self.bandpass_high) == (.5,40.)
             assert all(getattr(self,k) == v for k,v in ORIGINAL_LOSSES.items())
@@ -102,8 +102,8 @@ def inspect_pretrained(path, expected_hash='', provenance=''):
     digest = sha256(path)
     if expected_hash and digest != expected_hash: raise ValueError('Pretrained SHA-256 mismatch')
     source = str(config.get('experiment_name',''))+' '+str(config.get('data_root',''))
-    parts = re.findall(r'part[_ -]?0*(\d+)',source,re.I)
-    if parts and any(int(x)!=17 for x in parts): raise ValueError(f'Checkpoint explicitly identifies wrong CODE part: {parts}')
+    parts = re.findall(r'part[_ -]?0*(\d+)(?:[_ -]+to[_ -]+(?:part[_ -]?)?0*(\d+))?',source,re.I)
+    if parts and any(not (1 <= int(first) <= 17 and int(last or first) == 17) for first,last in parts): raise ValueError(f'Checkpoint explicitly identifies wrong CODE part: {parts}')
     if not parts and not (expected_hash and provenance):
         raise ValueError('Part 17 not identifiable: provide verified SHA-256 AND source provenance; filename alone is insufficient')
     report = {'sha256':digest, 'epoch':ck.get('epoch'), 'global_step':ck.get('global_step'),

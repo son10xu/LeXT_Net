@@ -34,7 +34,7 @@ class ResumeTest(TestCase):
                 def __init__(self,*args,**kwargs):self.folder=folder
                 def __len__(self):return 6
                 def __getitem__(self,i):
-                    x=torch.randn(12,4096,generator=torch.Generator().manual_seed(i));x[:,2000:]=0
+                    x=torch.randn(12,4096,generator=torch.Generator().manual_seed(i));x[:,4000:]=0
                     return {'ecg':x,'index':i}
             records=pd.DataFrame({'ecg_id':[1,2,3],'patient_id':[1,2,3]})
             frames={'fold1/inner_train.csv':records,'fold1/val.csv':records}
