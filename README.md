@@ -14,6 +14,14 @@ Official implementation of the manuscript:
 
 ---
 
+## Kaggle training on two T4 GPUs
+
+Open [LeXT-Net v2 EGV2 Fold 1](src/kaggle/LeXT_Net_v2_Fold1_T4x2.ipynb) in Kaggle with Internet and two T4 GPUs enabled. In cell 1, provide PTB-XL 1.0.3 (records100 and metadata) and [lext_splits.zip](lext_splits.zip) through Kaggle Inputs or private Drive IDs. Keep personal IDs out of published notebooks.
+
+The default `ORIGINAL` mode trains for 100 epochs on 17,646 ECGs with a global batch of 32 (16 per GPU). `MATCHED` uses 15,876 training and 1,770 validation ECGs. Both evaluate on the same 4,153 Fold 1 test records. To resume, set `RESUME` to the previous `last.pt` and keep `best.pth` beside it for `MATCHED`.
+
+The notebook embeds the repository modules for offline source loading. After changing the Python files, run `python scripts/refresh_lext_ddp.py` to rebuild its embedded package.
+
 ## Overview
 
 Standard 12-lead ECG acquisition requires ten electrodes and precise electrode placement, which may be difficult in ambulatory monitoring, wearable sensing, remote-care, and resource-limited settings. **LeXT-Net** is designed to reconstruct a standard 12-lead ECG from only three input leads in a single inference pass.
